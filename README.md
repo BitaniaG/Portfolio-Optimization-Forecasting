@@ -2,7 +2,7 @@
 Portfolio optimization using TSLA, BND, and SPY data from 2015–2026. This project builds ARIMA and LSTM models to forecast prices, constructs an Efficient Frontier via MPT, and validates strategies through historical backtesting for GMF Investments.
 
 
-Task 1: Data Preprocessing and Exploratory Data Analysis (EDA)
+📈 Task 1: Data Preprocessing and Exploratory Data Analysis (EDA)
 
 Objective
 
@@ -55,3 +55,120 @@ Tesla exhibited the highest risk and return, BND demonstrated strong capital pre
 Outcome
 
 Task 1 successfully produced a clean, well-understood dataset with validated statistical properties and meaningful financial insights, providing a solid foundation for forecasting and portfolio optimization in subsequent tasks.
+
+📈 Task 2: Time Series Modeling & Forecasting (Interim Report)
+Overview
+
+This task focuses on building and evaluating time series forecasting models for stock price prediction using historical market data. It builds on Task 1, where data extraction, cleaning, exploratory analysis, and stationarity testing were completed. In Task 2, both classical statistical and deep learning models are implemented and compared to identify the most suitable approach for forecasting future prices.
+
+Completed Work Summary
+1. Data Extraction and Cleaning
+
+Historical stock price data (Tesla – TSLA) was extracted from reliable financial data sources.
+
+The dataset includes daily closing prices indexed by date.
+
+Missing values were checked and handled appropriately.
+
+Date columns were converted to datetime format and set as the index to ensure proper time series alignment.
+
+2. Exploratory Data Analysis (EDA)
+
+Key visualizations were produced to understand the behavior of the time series:
+
+Time series plot of closing prices to observe long-term trends.
+
+Rolling mean and rolling standard deviation to assess volatility changes over time.
+
+Daily returns analysis:
+
+Histogram of daily returns
+
+Boxplot of returns to identify skewness and outliers
+
+Key Insights:
+
+The price series exhibits a clear trend and non-stationary behavior.
+
+Returns show heavy tails and volatility clustering, typical of financial time series.
+
+Presence of outliers indicates periods of high market uncertainty.
+
+3. Stationarity Testing
+
+To verify stationarity, formal statistical tests were applied:
+
+Augmented Dickey-Fuller (ADF) test
+
+KPSS test
+
+Results & Interpretation:
+
+The original price series was found to be non-stationary.
+
+First-order differencing was applied to achieve stationarity.
+
+After differencing, stationarity assumptions required for ARIMA-type models were satisfied.
+
+4. Volatility Analysis and Risk Metrics
+
+Volatility and risk characteristics were analyzed using:
+
+Daily returns
+
+Rolling volatility
+
+Distributional analysis of returns
+
+These analyses highlight:
+
+High variance during certain market periods
+
+Non-normal return distribution (high kurtosis)
+
+Increased risk during volatile market phases
+
+Initial Model Implementation (Task 2 Progress)
+ARIMA / SARIMA Model
+
+A SARIMAX(0,1,0) model was trained on the differenced series.
+
+Model parameters were documented and validated using diagnostic tests.
+
+Residual diagnostics indicated no significant autocorrelation.
+
+LSTM Model
+
+A deep learning LSTM model was implemented using a sliding window approach.
+
+Input sequence length: 60 timesteps
+
+Architecture:
+
+LSTM layer (50 units)
+
+Dense output layer
+
+Model training showed stable convergence and low loss.
+
+Model Evaluation and Comparison
+
+Both models were evaluated using:
+
+Mean Absolute Error (MAE)
+
+Root Mean Squared Error (RMSE)
+
+The LSTM model significantly outperformed ARIMA in predictive accuracy, demonstrating its ability to capture nonlinear temporal patterns in stock price movements.
+
+Conclusion
+
+Task 2 successfully extends the foundational analysis from Task 1 by implementing and evaluating forecasting models. The results justify the selection of the LSTM model for future price forecasting in subsequent tasks. This interim progress satisfies all requirements for data understanding, stationarity validation, volatility analysis, and initial model development.
+
+Next Steps
+
+Forecast future stock prices using the selected model
+
+Quantify uncertainty using confidence intervals
+
+Interpret forecasts for investment decision-making (Task 3)
