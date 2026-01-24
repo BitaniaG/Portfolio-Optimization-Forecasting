@@ -1,6 +1,14 @@
 # Portfolio-Optimization-Forecasting
 Portfolio optimization using TSLA, BND, and SPY data from 2015–2026. This project builds ARIMA and LSTM models to forecast prices, constructs an Efficient Frontier via MPT, and validates strategies through historical backtesting for GMF Investments.
 
+## Project Pipeline Overview
+
+1. Data Extraction & Preprocessing (Task 1)
+2. Exploratory Data Analysis & Risk Metrics (Task 1)
+3. Time Series Modeling (Task 2)
+4. Forecasting & Trend Analysis (Task 3)
+5. Portfolio Optimization (Task 4)
+6. Strategy Backtesting (Task 5)
 
 📈 Task 1: Data Preprocessing and Exploratory Data Analysis (EDA)
 
@@ -172,3 +180,74 @@ Forecast future stock prices using the selected model
 Quantify uncertainty using confidence intervals
 
 Interpret forecasts for investment decision-making (Task 3)
+
+
+📌 Task 3: Time Series Forecasting
+
+Objective
+
+The objective of Task 3 is to generate forward-looking forecasts for TSLA stock prices using classical time series models. These forecasts are not intended to predict exact future prices, but rather to provide insights into future trends and uncertainty that can inform risk-aware portfolio optimization decisions in subsequent tasks.
+
+📂 Data and Inputs
+
+Input data: Cleaned and processed TSLA closing price data (data/processed/tsla_processed.csv)
+
+The data originates from historical market prices and has been validated to ensure numeric consistency and suitability for time series modeling.
+
+🧠 Methodology
+
+A SARIMAX (0,1,0) model was fitted to the TSLA closing price series.
+
+First-order differencing was applied to address non-stationarity identified in earlier analysis.
+
+A 12-month (≈252 trading days) forecast horizon was selected to balance practical relevance and forecast reliability.
+
+Forecast confidence intervals were generated to quantify uncertainty.
+
+📈 Forecast Visualization
+
+The figure below illustrates historical TSLA prices alongside the 12-month forecast and associated confidence intervals.
+
+📌 Insert screenshot here:
+Figure: TSLA Forecast with Confidence Intervals
+
+The widening confidence band reflects increasing uncertainty as the forecast horizon extends, which is consistent with real-world financial market dynamics.
+
+🔍 Trend Analysis Summary
+
+The forecast indicates a continuation of recent TSLA price trends into the near future, suggesting potential momentum persistence in the short term. However, uncertainty increases progressively over the forecast horizon, as evidenced by the expanding confidence intervals. This behavior aligns with the Efficient Market Hypothesis, which implies that while short-term patterns may exist, long-term price movements are increasingly difficult to predict accurately.
+
+Rather than serving as a precise price prediction tool, the forecast provides directional and risk-related insights that can support informed portfolio allocation and risk management decisions.
+
+⚖️ Identified Opportunities and Risks
+Opportunities
+
+Short-term trend continuation may present tactical allocation opportunities.
+
+Forecasted direction can support scenario analysis in portfolio construction.
+
+Confidence intervals enable risk-aware decision-making rather than point estimates.
+
+Risks
+
+Forecast uncertainty increases significantly over longer horizons.
+
+Structural market changes or external shocks are not captured by the model.
+
+Overreliance on long-term forecasts may lead to misleading conclusions.
+
+📊 Forecast Reliability Assessment
+
+Short-term forecasts are relatively more reliable, with narrower confidence intervals and stronger linkage to recent market behavior.
+
+Medium- to long-term forecasts exhibit substantial uncertainty, reducing their usefulness for precise price estimation.
+
+As a result, forecasts are best used as decision-support signals rather than deterministic predictions.
+
+🔗 Outputs
+
+Forecast visualization: outputs/figures/tsla_forecast.png
+
+Forecast values with confidence intervals: outputs/forecasts/tsla_12m_forecast.csv
+
+These outputs will be used as inputs for Task 4: Portfolio Optimization.
