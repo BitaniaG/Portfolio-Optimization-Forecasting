@@ -251,3 +251,64 @@ Forecast visualization: outputs/figures/tsla_forecast.png
 Forecast values with confidence intervals: outputs/forecasts/tsla_12m_forecast.csv
 
 These outputs will be used as inputs for Task 4: Portfolio Optimization.
+
+
+📘 Task 4 — Portfolio Optimization & Efficient Frontier Analysis
+
+Objective
+
+The objective of Task 4 is to apply Modern Portfolio Theory to construct and evaluate optimized investment portfolios using historical asset price data. The task focuses on estimating asset risk and return, visualizing diversification effects, and identifying optimal portfolios under different optimization criteria.
+
+Assets Used
+
+The analysis uses daily closing prices for the following assets:
+
+TSLA – Tesla Inc. (high-growth equity)
+
+SPY – S&P 500 ETF (market benchmark)
+
+BND – Vanguard Total Bond Market ETF (fixed-income asset)
+
+The dataset spans from 2015 to present, with trading dates aligned across assets to ensure consistency.
+
+Methodology
+
+Cleaned and aligned asset price data
+
+Computed daily log returns
+
+Estimated mean returns and the covariance matrix
+
+Performed portfolio optimization to identify:
+
+Maximum Sharpe Ratio portfolio
+
+Minimum Volatility portfolio
+
+Generated an Efficient Frontier to visualize the risk–return tradeoff
+
+Visualized asset risk relationships using a covariance matrix heatmap
+
+Results: 
+| Asset | Max Sharpe | Min Volatility |
+| ----- | ---------- | -------------- |
+| TSLA  | 0.312      | 0.952          |
+| SPY   | 0.294      | 0.011          |
+| BND   | 0.394      | 0.037          |
+The Maximum Sharpe portfolio balances growth and stability through diversified asset exposure.
+
+The Minimum Volatility portfolio minimizes risk but is heavily concentrated in a single asset.
+
+Visualizations
+
+Efficient Frontier with maximum Sharpe and minimum volatility portfolios highlighted
+
+Covariance matrix heatmap illustrating asset risk relationships
+
+Portfolio Recommendation
+
+The Maximum Sharpe Ratio portfolio is recommended as it delivers the most efficient balance between expected return and risk. By combining equities and fixed-income assets, the portfolio benefits from diversification while maintaining competitive performance, making it well-suited for long-term investment strategies.
+
+✅ Final Verdict
+
+All Task 4 deliverables have been successfully completed, including portfolio optimization, visualization, and interpretation of results.
